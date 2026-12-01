@@ -1,19 +1,35 @@
 class Solution(object):
     def mergeKLists(self, lists):
-        values = []
+        if not lists:
+            return None
 
-        for head in lists:
-            while head:
-                values.append(head.val)
-                head = head.next
+        while len(lists) > 1:
+            merged = []
 
-        values.sort()
+            for i in range(0, len(lists), 2):
+                l1 = lists[i]
+                l2 = lists[i + 1] if i + 1 < len(lists) else None
 
+                merged.append(self.mergeTwoLists(l1, l2))
+
+            lists = merged
+
+        return lists[0]
+
+    def mergeTwoLists(self, l1, l2):
         dummy = ListNode(0)
         curr = dummy
 
-        for value in values:
-            curr.next = ListNode(value)
+        while l1 and l2:
+            if l1.val <= l2.val:
+                curr.next = l1
+                l1 = l1.next
+            else:
+                curr.next = l2
+                l2 = l2.next
+
             curr = curr.next
+
+        curr.next = l1 if l1 else l2
 
         return dummy.next
